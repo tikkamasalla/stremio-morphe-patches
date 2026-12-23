@@ -68,11 +68,32 @@ On every Stremio version except 1.6.12, skips snap to keyframes (landing 1-2 sec
 
 A Skip button on episodes no database has timed: new releases, niche shows, and files the online sources never indexed. The next episode is analysed in the background while you watch, so its intro and credits are ready when it starts.
 
+**In plain terms.** Most shows play the same opening in every episode. While you watch, the app listens to the start of the next episode and compares it with the episodes around it. The stretch of sound they share is the opening. Nothing is looked up online and the file needs no chapters.
+
+**What to expect.** The current detector was tested on 127 shows. For each show, the third episode of season 1 was given to the app with nothing but the sound of its neighbouring episodes. No database, no chapters and no theme-song fingerprint were allowed. Every result was checked against the true opening times.
+
+| 127 shows | Opened cold from the menu | Prepared as the next episode |
+|---|---:|---:|
+| Whole opening found, start and end within 2 seconds | 61 | 59 |
+| Start and end within 5 seconds | 79 | 76 |
+| Some opening found | 104 | 101 |
+| Story cut by mistake | 0 seconds | 0 seconds |
+
+It works best where one song opens every episode. Of the 61 full matches, 58 are anime, 1 is a Korean drama and 2 are Western series. Dramas with a short or changing opening are mostly missed, and that is the gap the theme-song fingerprints and the online sources fill.
+
+For the next-episode case, the other 68 shows split like this: an opening was found with one edge more than 2 seconds off on 29, the reference times were in dispute and not judged on 13, fewer than two neighbouring episodes were available on 11, and nothing was found on 15.
+
+| Speed and data on the current version | Result |
+|---|---:|
+| First answer on a cold episode, reading time at 4 MB per second (median of 121 shows, replay) | 34 seconds |
+| Download for one episode's analysis (median, replay) | 364 MB |
+| Next episode's opening ready, counted from the start of the current episode (TV streamer, median of 3 runs) | 151 seconds |
+
 Fingerprint Lookahead is the only on-device skip detection for Stremio on Android TV that we have found. <img src="assets/logos/nuvio.png" height="18" alt="Nuvio"> Nuvio reads the chapters stored in the video file and three online databases, and does not detect anything itself. Jellyfin Intro Skipper detects on a media server instead of in the player.
 
 An isolated background process fingerprints the audio at the start and end of the next episode, matches it against other episodes of the show, and reports an intro or credits when at least 2 other episodes agree. Detected times rank below every other source and follow your Auto or Manual setting.
 
-**Against <img src="assets/logos/intro-skipper.png" height="18" alt="Intro Skipper"> Jellyfin Intro Skipper.** The shipped v1.8.0 detector and Intro Skipper v12.0.6.0 at default settings ran on the same 150 episodes (intros and credits), checked against the same hand-verified times. A wrong skip means it cut more than 1 second of the story.
+**Against <img src="assets/logos/intro-skipper.png" height="18" alt="Intro Skipper"> Jellyfin Intro Skipper.** This comparison is from v1.8.0 and has not been rerun. The shipped v1.8.0 detector and Intro Skipper v12.0.6.0 at default settings ran on the same 150 episodes (intros and credits), checked against the same hand-verified times. A wrong skip means it cut more than 1 second of the story.
 
 **Story skipped by mistake, in seconds (lower is better)**
 
@@ -117,12 +138,6 @@ Intro Skipper finds more intros and credits on two sets, at the cost of the wron
 | Intros left unmarked | 58 | **33** |
 
 When each episode is compared against only 3 other episodes (averaged over runs), Fingerprint Lookahead finds 112.2 intros with 3.8 wrong skips and 64.5 seconds of story skipped. Skiptro finds 111.8 intros with 30.0 wrong skips and 271.8 seconds skipped. Plex was not tested.
-
-| Streamer hardware test (real streams) | Time per episode | Debrid data read | Result |
-|---|---:|---:|---|
-| 1080p, comparison episodes cached locally | about 6 minutes | about 0.4 GB | Intro skipped automatically |
-| 1080p, one comparison episode to fetch | about 19 minutes | about 0.9 GB | Intro and credits found, frame-accurate |
-| 4K remux, nothing cached locally | about 40 minutes | about 5 GB | Analysis finished, no matches on that show |
 
 Results apply only to the exact file analyzed, with one attempt per episode per day. If analysis finishes while you are inside the detected intro or credits, the player shows a Skip button and never jumps.
 
