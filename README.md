@@ -188,6 +188,13 @@ Intro and credits for anime episodes no source has timed, found from the show's 
 
 ### Theme-song fingerprints
 
+<p>
+<picture>
+  <source srcset="assets/theme-fingerprints@2x.webp" type="image/webp">
+  <img src="assets/theme-fingerprints.png" width="100%" alt="A list of small fingerprint files, one per show. The file for the show being played is matched against the first minutes of the episode's sound. The opening is found after 4 seconds and the playhead jumps over it once.">
+</picture>
+</p>
+
 The opening is skipped in one jump on the first episode you play. No other episode is needed. A fingerprint is a small file that describes a show's theme song in a compact form that cannot be played back. The player fetches the file for the show you open, listens to the start of the episode, and skips the opening once the song is found. The files are cut from episodes and published on this repository's `fingerprints` branch. For anime, the official songs from AnimeThemes.moe are tried first.
 
 | Measured | Result |
@@ -217,6 +224,13 @@ The skip starts 2 seconds into the song on purpose. That margin keeps a slightly
 Skip times from online databases were also compared with the sound in that test. On 75 of 174 shows they were more than 2 seconds off for the copy being played, which is why every online time is checked against your file.
 
 ### Credits from on-screen text
+
+<p>
+<picture>
+  <source srcset="assets/credits-text@2x.webp" type="image/webp">
+  <img src="assets/credits-text.png" width="100%" alt="A player shows end credits. Boxes are drawn around three credit lines, the lines are read into a list, the start of the credits is marked on the progress bar, and the playhead jumps to the end.">
+</picture>
+</p>
 
 `Read credits text` finds where the end credits start by looking for credit lines on screen in the last minutes of an episode. It is a fallback for shows no other source covers, and it reads Latin, Korean, Chinese and Japanese text. The text models are not bundled with the patches yet. The option does nothing until they are installed.
 
