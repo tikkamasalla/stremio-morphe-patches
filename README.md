@@ -9,7 +9,7 @@
 
 Stremio Morphe Patches is a set of ReVanced-style patches for the Stremio Android TV app and the Vimu media player, applied with the Morphe app patcher. They add skip intro and skip credits buttons, automatic best stream selection, per-show audio and subtitle memory, and external player support for TV series on Android TV, Google TV and Fire TV.
 
-Skip intros, recaps, and credits in Stremio and Vimu, including on episodes no database has timed. The patches add on-device skip detection, theme-song fingerprints for 4,015 shows, automatic stream selection, per-show audio and subtitle memory, an SDH subtitle filter (SDH: subtitles for the deaf and hard of hearing), and external player hand-off. Built for Android TV, with phone support since 1.7. Apply them to your own APK with the Morphe app patcher.
+Skip intros, recaps, and credits in Stremio and Vimu, including on episodes no database has timed. The patches add on-device skip detection, theme-song fingerprints for more than 4,000 shows, automatic stream selection, per-show audio and subtitle memory, an SDH subtitle filter (SDH: subtitles for the deaf and hard of hearing), and external player hand-off. Built for Android TV, with phone support since 1.7. Apply them to your own APK with the Morphe app patcher.
 
 ## At a glance
 
@@ -19,7 +19,7 @@ Skip intros, recaps, and credits in Stremio and Vimu, including on episodes no d
 | [Chapter-aware skip sources](#chapter-aware-skip-sources) | Intros, recaps, and credits skipped from the file's chapters first, then this project's timings and four online sources. | `Intro Skip` patch |
 | [Borrowed chapters](#borrowed-chapters-with-audio-proof-alignment) | Intro and credits marks for a release that has none, copied from another release once audio proves the files match. | Mod settings, `Borrow chapters from other releases` (off by default) |
 | [Anime theme-song matching](#anime-theme-song-matching) | Anime intros and credits found from the show's official theme songs, in a single episode. | Runs with `Fingerprint Lookahead` |
-| [Theme-song fingerprints](#theme-song-fingerprints) | The opening skipped in one jump, seconds into the first episode you play, from a small published fingerprint of the show's theme song. 4,015 shows so far. | Runs with `Fingerprint Lookahead` |
+| [Theme-song fingerprints](#theme-song-fingerprints) | The opening skipped in one jump, seconds into the first episode you play, from a small published fingerprint of the show's theme song. More than 4,000 shows so far. | Runs with `Fingerprint Lookahead` |
 | [Credits from on-screen text](#credits-from-on-screen-text) | The start of the end credits found by reading the credit lines on screen. | Mod settings, `Read credits text` (needs the text models installed) |
 | [Early-outro guard](#early-outro-guard) | An early outro is never offered as "Skip intro". | Always on |
 | [Auto-pick best stream](#auto-pick-best-stream) | Press play and the best stream starts, without a selection list. | `Auto-pick best stream` patch (on by default) |
@@ -214,8 +214,8 @@ The opening is skipped in one jump on the first episode you play. No other episo
 
 | Measured | Result |
 |---|---:|
-| Shows with a published fingerprint | 4,015 |
-| Fingerprint files | 6,533 |
+| Shows with a published fingerprint (22 December 2026) | 4,033 |
+| Fingerprint files | 6,551 |
 | Size of one file | 4 to 25 KB |
 | First picture to the skip, opening at the start of the episode (TV streamer, 5 plays) | 4.2 to 8.6 seconds |
 | Where the skip lands, counted from the start of the opening (TV streamer, 6 plays) | 0.02 to 1.0 seconds |
