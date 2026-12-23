@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "${JAVA_HOME:+$JAVA_HOME/bin/}java" -jar "$(dirname "$0")/build/skipprint.jar" "$@"
