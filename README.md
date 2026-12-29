@@ -368,7 +368,7 @@ To build the patches from source, run `./gradlew :patches:build` and load `patch
 * [Website](https://tikkamasalla.github.io/stremio-morphe-patches/): the same documentation with a page for every patch.
 
 <!-- PATCHES_START -->
-> **[v1.10.0](https://github.com/tikkamasalla/stremio-morphe-patches/releases/tag/v1.10.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;24 patches total
+> **[v1.11.0-dev.1](https://github.com/tikkamasalla/stremio-morphe-patches/releases/tag/v1.11.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;24 patches total
 <details>
 <summary> Vimu&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -396,8 +396,8 @@ To build the patches from source, run `./gradlew :patches:build` and load `patch
 
 **Supported versions:**
 
-| 1.6.12 | 1.10.4 | 1.12.0 | 1.13.1 | 1.14.0 | 1.14.1 | 2.4.0 | 2.5.0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1.6.12 | 1.10.4 | 1.12.0 | 1.13.1 | 1.14.0 | 1.14.1 | 2.4.0 | 2.5.0 | 2.7.1 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
@@ -410,7 +410,7 @@ To build the patches from source, run `./gradlew :patches:build` and load `patch
 | [Hide spoilers](#hide-spoilers) | Hides thumbnails and synopses for unwatched episodes in Stremio.<br><br>Hide spoilers v1.0.0<br>Repository: https://github.com/tikkamasalla/stremio-morphe-patches |  |
 | [Intro Skip](#intro-skip) | Adds intro and recap skip controls for TV shows and anime in Stremio.<br><br>Intro Skip v1.0.0<br>Repository: https://github.com/tikkamasalla/stremio-morphe-patches | • Enable debug mode |
 | [LiveEar tap](#liveear-tap) | Copies the player's buffered audio ahead of playback so the detector can build features with no extra download. Runs only while Fingerprint Lookahead is on. |  |
-| [Mod settings](#mod-settings) | Adds one Mod settings screen with every setting of these patches: from the top of Stremio Settings or by holding Back on TV 1.10.4 and newer, from the launcher shortcut or App info on phone 2.x. |  |
+| [Mod settings](#mod-settings) | Adds one Mod settings screen with every setting of these patches: from the top of Stremio Settings or by holding Back on TV 1.10.4 and newer, and from the top of Stremio Settings, the launcher shortcut, or App info on phone 2.x. |  |
 | [Mod settings manifest](#mod-settings-manifest) | Declares the Mod settings screen in the manifest. Runs with Mod settings. |  |
 | [Player clock](#player-clock) | Shows the current time and estimated finish time ('Ends at') in the player overlay on Stremio 1.6.12, matching the player clock built into newer Stremio TV versions. |  |
 | [Remember tracks per show](#remember-tracks-per-show) | Remembers the last audio and subtitle choice for each series and applies it to other episodes. |  |
