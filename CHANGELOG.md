@@ -1,3 +1,9 @@
+## [1.11.1-dev.1](https://github.com/tikkamasalla/stremio-morphe-patches/compare/v1.11.0...v1.11.1-dev.1) (2026-12-29)
+
+### Bug Fixes
+
+* apply Hide spoilers patch by default (in-app toggle stays off) ([f0e5e72](https://github.com/tikkamasalla/stremio-morphe-patches/commit/f0e5e7271e2a74e66f8e43d65d08914be5bf6fdf))
+
 ## [1.11.0](https://github.com/tikkamasalla/stremio-morphe-patches/compare/v1.10.0...v1.11.0) (2026-12-29)
 
 ### New Features
