@@ -1,3 +1,13 @@
+## [1.12.0-dev.1](https://github.com/tikkamasalla/stremio-morphe-patches/compare/v1.11.1-dev.1...v1.12.0-dev.1) (2026-12-30)
+
+### Bug Fixes
+
+* isolate Theme song only mode, block partial-template half-skips, and speed up chapter auto-skip on Compose builds ([4c87a12](https://github.com/tikkamasalla/stremio-morphe-patches/commit/4c87a1298441a1891aefcaf685076bf585f7726b))
+
+### New Features
+
+* add Fix blank Home screen patch for Android phone when catalogs are hidden ([e534d46](https://github.com/tikkamasalla/stremio-morphe-patches/commit/e534d46cddfe86a9a47ae93f79a7e4ccfe641ef3))
+
 ## [1.11.1-dev.1](https://github.com/tikkamasalla/stremio-morphe-patches/compare/v1.11.0...v1.11.1-dev.1) (2026-12-29)
 
 ### Bug Fixes
