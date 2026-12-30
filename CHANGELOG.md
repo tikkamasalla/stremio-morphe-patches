@@ -1,3 +1,9 @@
+## [1.12.0-dev.2](https://github.com/tikkamasalla/stremio-morphe-patches/compare/v1.12.0-dev.1...v1.12.0-dev.2) (2026-12-30)
+
+### Bug Fixes
+
+* match R8-obfuscated Media3 SsaParser in Skip broken styled subtitle lines on Stremio 2.5.0/2.7.1 ([58eae6b](https://github.com/tikkamasalla/stremio-morphe-patches/commit/58eae6b5284eda4d57162b9092f549902461939a))
+
 ## [1.12.0-dev.1](https://github.com/tikkamasalla/stremio-morphe-patches/compare/v1.11.1-dev.1...v1.12.0-dev.1) (2026-12-30)
 
 ### Bug Fixes
