@@ -368,7 +368,7 @@ To build the patches from source, run `./gradlew :patches:build` and load `patch
 * [Website](https://tikkamasalla.github.io/stremio-morphe-patches/): the same documentation with a page for every patch.
 
 <!-- PATCHES_START -->
-> **[v1.12.0-dev.2](https://github.com/tikkamasalla/stremio-morphe-patches/releases/tag/v1.12.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;25 patches total
+> **[v1.12.0](https://github.com/tikkamasalla/stremio-morphe-patches/releases/tag/v1.12.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;25 patches total
 <details>
 <summary> Vimu&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
