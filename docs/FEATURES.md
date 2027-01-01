@@ -1,10 +1,10 @@
 # Feature guide
 
-The specific technical requirements, thresholds, and fundamental code for the Stremio Intro Skip and Morphe patches on Android devices, Android TV, Google TV, Fire TV, and Vimu are discussed in the [README](../README.md).
+The [README](../README.md) covers the technical requirements, thresholds, and core code for the Stremio Intro Skip and Morphe patches. It applies to Android devices, Android TV, Google TV, Fire TV, and Vimu.
 
 ## Skipping
 
-Chapter-aware skip sources: Either bypass the introductions, recaps, and credits automatically through `Auto` mode or present an on-screen skip button through `Manual` mode. The embedded chapters are prioritized first. There are no API keys needed for this process.
+Chapter-aware skip sources either bypass introductions, recaps, and credits automatically using `Auto` mode or show an on-screen skip button with `Manual` mode. The embedded chapters have priority. This process does not require API keys.
 
 ### Skip settings
 
@@ -29,23 +29,23 @@ The patch checks sources in this order:
 
 #### Runtime verification
 
-Online timestamps are utilized if the runtime of your file matches that of the source and does not exceed a difference of 2 seconds. If the player has not yet processed the duration of the file, it waits until the duration is loaded to allow this to occur.
+Online timestamps are used if your file's runtime matches the source and differs by no more than 2 seconds. If the player has not processed the file's duration, it waits until the duration loads to enable this.
 
 #### Retries
 
-Nothing waits on a slow or offline server before playing. Whatever sources answer gets used straight away, and the ones that failed try again after 5, 20, and 60 seconds. Answers that arrive late slot in without causing a second skip.
+Nothing waits for a slow or offline server before playing. The system uses whatever sources respond immediately. Failed sources retry after 5, 20, and 60 seconds. Late answers slot in without causing a second skip.
 
 #### Anime and ID matching
 
-The new patch first identifies the specific season and cour (broadcast block, such as "Part 2" of an anime series) of each anime, before querying AniSkip. It keeps recaps that start at `0:00` and last between 10 and 180 seconds. To provide a comprehensive service, Stremio either provides the IMDb or Kitsu id from its video metadata. This is because AniSkip works with Kitsu id's, whereas IntroDB.app and SkipDB only work when provided with an IMDB id, and are ignored when dealing with Kitsu-only anime.
+The new patch first identifies the specific season and cour, or broadcast block like "Part 2" of an anime series, for each anime. Then it queries AniSkip. It keeps recaps that start at `0:00` and last between 10 and 180 seconds. To provide a comprehensive service, Stremio provides either the IMDb or Kitsu id from its video metadata. AniSkip works with Kitsu ids. IntroDB.app and SkipDB only work with IMDb ids and are ignored for Kitsu-only anime.
 
 #### Playback controls
 
-Picking an episode back up inside its opening still gets the skip. Seek or rewind into a stretch that was already skipped and the Skip button stays up instead of the player jumping on its own. Remote keys are never blocked by any of this.
+Picking up an episode inside its opening still triggers the skip. If you seek or rewind into a skipped section, the Skip button remains visible. The player does not jump automatically in this case. Remote keys always work and are never blocked.
 
 ### Chapter rules
 
-Intros: `Opening`, `OP`, `Opening Credits`, `Main Titles`, `Title Sequence`, and `Theme` are all considered intro chapters or close variations. The edges of these chapters are used to determine the online timestamps. Generic `"Intro"` chapters: An `"Intro"` chapter is only considered an intro if AniSkip, TheIntroDB, or IntroDB.app concur within 15 seconds. If there are no intro chapters online, Vimu will accept a standalone "Intro" chapter as long as it is 20-150 seconds long and starts after `0:00`. Stremio does not count solitary "Intro" chapters that have not been confirmed by any other source. Credits and `post-credit` scenes: When using the Skip credits feature, the file is skipped to the end of the credits, leaving `post-credit` scenes. Post-credit, `mid-credit`, `stinger`, `epilogue`, or `bonus scene` titled chapters are never skipped and mark the end of any credits segment. `Ending` chapters: `Ending` chapters are treated as part of the story unless (i) they begin in the final 20% of the file, (ii) are 240 seconds or less, and (iii) are confirmed by an online credits entry within 15 seconds, followed by another preview or credits chapter, or are the final chapter of the file. Previews: Previews from specific chapters or online sources follow your `Skip previews` setting (automatic skip or button). Previews predicted by the patch (the brief tail following credits, or portions found from the first few dialogue lines in subtitle text) always display a button, even in `Auto` mode.
+Intros: `Opening`, `OP`, `Opening Credits`, `Main Titles`, `Title Sequence`, and `Theme` are intro chapters or close variations. Their edges determine the online timestamps. Generic `"Intro"` chapters: An `"Intro"` chapter counts as an intro only if AniSkip, TheIntroDB, or IntroDB.app agree within 15 seconds. If no intro chapters are online, Vimu accepts a standalone "Intro" chapter if it is 20-150 seconds long and starts after `0:00`. Stremio ignores solitary "Intro" chapters not confirmed by other sources. Credits and `post-credit` scenes: Using Skip credits moves the file to the end of the credits, leaving `post-credit` scenes. Post-credit chapters titled `mid-credit`, `stinger`, `epilogue`, or `bonus scene` are never skipped. They mark the end of any credits segment. `Ending` chapters: `Ending` chapters are part of the story unless they start in the final 20% of the file, are 240 seconds or less, and are confirmed by an online credits entry within 15 seconds, followed by another preview or credits chapter, or are the final chapter of the file. Previews: Previews from specific chapters or online sources follow your `Skip previews` setting for automatic skip or button. Previews predicted by the patch, such as the brief tail after credits or parts found in the first few subtitle dialogue lines, always show a button, even in `Auto` mode.
 
 ### Safety checks
 
@@ -70,9 +70,9 @@ The patch either removes or leaves out incomplete or contradictory timestamps to
 
 ### Auto-pick best stream
 
-This feature allows users to begin playing an episode using the highest rated stream, without having to go into the stream list for that episode. By default, the `Auto-pick` function is enabled, as always displaying the stream list is disabled (its default setting). The only other way to access the stream list for an episode is by long-pressing the episode.
+This feature lets users start playing an episode using the highest rated stream. Users do not need to open the stream list for that episode. By default, the `Auto-pick` function is enabled. The stream list is not shown by default. To access the stream list, users must long-press the episode.
 
-If there is a cached stream available, `Auto-pick` will wait 4 seconds before playing. If none are available, it will wait 8 seconds. Any CAM, telesync, or screener copies, wrong season or episode numbers, addon warning cards, and external web links are filtered out. If every available stream is filtered out, the stream list is displayed.
+If a cached stream is available, `Auto-pick` waits 4 seconds before playing. If none are available, it waits 8 seconds. It filters out CAM, telesync, screener copies, wrong season or episode numbers, addon warning cards, and external web links. If all streams are filtered out, it shows the stream list.
 
 The remaining streams are then ordered as such:
 1. Single-episode file before a season pack
@@ -90,22 +90,22 @@ The remaining streams are then ordered as such:
 
 ## Tracks and subtitles
 
-Each show has a memory bank for the set track, so you only have to choose an audio or subtitle language once, and every subsequent episode of that show will default to your choice. This saved preference is shared across both IMDb and Kitsu ids between Stremio's built-in player and Vimu.
+Each show has a memory bank for the set track. You choose an audio or subtitle language once. Every following episode of that show uses your choice by default. This saved preference works across both IMDb and Kitsu ids. It applies to Stremio's built-in player and Vimu.
 
-On Stremio `1.6.12`, the remembered languages are set as the player's preferred tracks before playback begins, which avoids the need to change tracks while streaming and therefore prevents the need for rebuffering. Vimu functions by first checking your saved preferences for that show before reverting to its default rules regarding language. In the absence of any saved preferences, Vimu defaults to Japanese for anime, the user's Stremio selected audio language, and then English. For anime subtitles, it prefers a full dialogue track in your language over a Signs and Songs track. The client always prefers using a regular dialogue track over an SDH track, and if the only subtitle option available is an SDH track, the sound cues are removed. This also applies to subtitle tracks embedded in the video file in Vimu. When opening Vimu, Stremio sends your preferred subtitle and up to five backup subtitles, starting with your preferred language, then English. If your preferred subtitle is not in the video file, Vimu will select the best add-on subtitle by default, but also display the other options in its subtitle menu. You can use the remote's `GREEN` or `GUIDE` key to cycle through the available add-on and embedded subtitles and also turn subtitles off.
+On Stremio `1.6.12`, the remembered languages are set as the player's preferred tracks before playback starts. This avoids changing tracks while streaming and prevents rebuffering. Vimu first checks your saved preferences for that show. If none exist, it uses its default rules for language. Without saved preferences, Vimu defaults to Japanese for anime, then the user's Stremio selected audio language, and then English. For anime subtitles, it prefers a full dialogue track in your language over a Signs and Songs track. The client always prefers a regular dialogue track over an SDH track. If only an SDH track is available, the sound cues are removed. This also applies to subtitle tracks embedded in the video file in Vimu. When opening Vimu, Stremio sends your preferred subtitle and up to five backup subtitles. It starts with your preferred language, then English. If your preferred subtitle is not in the video file, Vimu selects the best add-on subtitle by default. It also shows other options in its subtitle menu. You can use the remote's `GREEN` or `GUIDE` key to cycle through available add-on and embedded subtitles. You can also turn subtitles off with these keys.
 
 ## External players
 
-External player hand-off has only been tested with Vimu, mpv, and Just Player. While public Android intent APIs have been used for MX Player and VLC, their compatibility has not been tested yet.
+External player hand-off has been tested only with Vimu, mpv, and Just Player. Public Android intent APIs have been used for MX Player and VLC. Their compatibility has not been tested yet.
 
-If a default player has not been set and Vimu is not installed, Android shows the system app chooser. If you choose MX Player, it will be saved as your default player until you press `Forget remembered player` in the Mod settings.
+If no default player is set and Vimu is not installed, Android shows the system app chooser. Choosing MX Player saves it as your default player. This remains until you press `Forget remembered player` in the Mod settings.
 
 * **Progress and crash recovery:** An episode will not be marked as watched if the Back or Home button is used in any external player. An episode is only marked as watched at a 90% watch progress or if the episode ends genuinely. Vimu stores its episode playback progress in a local journal every 10 seconds, and on pause, permanently saving its progress, ensuring you do not lose your position even upon crashing. Stremio accesses this journal when the player is open and on cold starts (cold-start recovery works on `1.6.12` only).
 * **Binge with external players:** This feature is enabled by default, but only for series. When an episode ends genuinely, the next one starts automatically in the same external player. Utilizing the Back or Home buttons, or stopping the playback early, will never launch the next episode, though. Since VLC and mpv do not return results on a normal exit, the patch verifies the known file runtime to differentiate an early exit from a genuinely finished episode, and does not launch the next episode if the runtime is unknown.
 
 ## Settings and playback extras
 
-The `Mod settings` option compiles all patching options into a single screen (on TV `1.10.4` and newer, you can open the one screen `Mod settings` option from the top of the Stremio settings or by holding the `Back` button anywhere outside the video player; on phone `2.x`, you can select the mod settings at the top of Stremio settings, launch it using a shortcut, or open App info -> Settings), and adds several playback and privacy settings:
+The `Mod settings` option compiles all patching options into one screen. On TV `1.10.4` and newer, open `Mod settings` from the top of Stremio Settings or hold `Back` anywhere outside the player. On phone `2.x`, you can select the mod settings at the top of Stremio settings, launch it using a shortcut, or open App info -> Settings. It adds several playback and privacy settings.
 * **`Player clock` (`Player clock` patch, Stremio 1.6.12):** Displays the current time on the top right corner of the video player (based on the user's device settings, either 12-hour or 24-hour clock), and the expected time the media will finish (`Ends at HH:MM`, modified according to playback speed). This matches the in-built clock that was introduced in Stremio TV `1.10.4+`. To toggle this, modify the `Show clock in player` in Stremio Settings > Playback (by default, this is set to `With controls`, but can be changed to `Always`, or `Off`). If this is used on Stremio `1.10.4` and newer, it cleanly no-ops, so there is never a duplicate overlay.
 * **`Block tracking` (`Block tracking` patch):** Sets manifest `<meta-data>` flags that disable Google Analytics for Firebase (`firebase_analytics_collection_deactivated`, ad storage/personalization defaults) and Facebook SDK automatic event logging and auto-init.
 * **`Remove unneeded permissions` (`Remove unneeded permissions` patch):** Removes ad-only manifest permissions (`AD_ID`, Android `ACCESS_ADSERVICES_*`, and `BIND_GET_INSTALL_REFERRER_SERVICE`).
@@ -117,9 +117,9 @@ The `Mod settings` option compiles all patching options into a single screen (on
 ## Stremio version differences
 
 Stremio 1.6.12 is the baseline build, displaying patch options as rows in its settings menu (`Hide spoilers` in `Interface`, everything else in `Playback`).
-Skips use an exact seek and the progress bar shows colored skip marks. It also receives the `Player clock` patch (matching the built-in clock on newer Stremio TV versions) and cold-start external player recovery.
+Skips use an exact seek. The progress bar shows colored skip marks. It also receives the `Player clock` patch, which matches the built-in clock on newer Stremio TV versions. It supports cold-start external player recovery.
 
-Stremio 1.10.4, 1.12.0, 1.13.1, 1.14.0, 1.14.1, 2.4.0, 2.5.0, and 2.7.1 all use the Compose player architecture, so the patches hook the app's core layer, Compose seek bar, and playback engines directly. `Intro Skip`, `Auto-pick`, `Hide spoilers`, `Remember tracks per show`, `Avoid SDH subtitles`, `External player progress`, `Binge`, `Mod settings`, `Block tracking`, and `Remove unneeded permissions` work on these versions with a few version-specific caveats:
+Stremio versions 1.10.4, 1.12.0, 1.13.1, 1.14.0, 1.14.1, 2.4.0, 2.5.0, and 2.7.1 use the Compose player architecture. The patches hook the app's core layer, Compose seek bar, and playback engines directly. `Intro Skip`, `Auto-pick`, `Hide spoilers`, `Remember tracks per show`, `Avoid SDH subtitles`, `External player progress`, `Binge`, `Mod settings`, `Block tracking`, and `Remove unneeded permissions` work on these versions with some version-specific caveats.
 * **Progress bar skip marks:** Skip marks of different colours are displayed on the compose seek bar in Stremio across the TV interface from `1.10.4` to `1.14.1`, and on the phone from `2.4.0` to `2.7.1`; yellow for introductions, coral-red for recaps, blue for credits, and green for previews.
 * **Exact seeking:** With the use of ExoPlayer and mpv as engines, the skips land on the exact time, just as they do on `1.6.12`. Skips which are performed by you, maintain Stremio's keyframe increments.
 * **Mod settings access:** For TV users `1.10.4`–`1.14.1`, you can access `Mod settings` from the top row in the Stremio Settings menu or by holding `Back` from anywhere outside the Stremio player. On mobile devices `2.4.0`–`2.7.1`, you can do so by selecting `Mod settings` at the top of the Stremio settings (above `Account`), long pressing the Stremio app icon, or through App info -> Settings.
@@ -137,7 +137,7 @@ Vimu `12.00` (`net.gtvbox.videoplayer`) has seven dedicated patches:
 
 ## Reporting a problem
 
-Any issues that arise need to be reported with the version of the app you are using, the model of your device, the Morphe log in cases where patching did not work, and the required logcat lines:
+Report any issues with the app version you are using. Include your device model. Provide the Morphe log if patching failed. Attach the required logcat lines.
 * **Stremio log tags:** `IntroSkip`, `IntroSkipPort` (hooks on `1.10.4` and newer), `AutoPick`, `TrackMemory`, `ExtProgress`, `BingeDbg`, `SdhAvoid`, and `ModSettings`.
 * **Vimu log tags:** `VimuIntroSkip`, `VimuResult`, `VimuTracks`, `VimuAddonSubs`, `VimuSubDialog`, and `VimuFix`.
 
