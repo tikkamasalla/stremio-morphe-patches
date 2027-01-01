@@ -9,7 +9,9 @@
 
 **Website:** [tikkamasalla.github.io/stremio-morphe-patches](https://tikkamasalla.github.io/stremio-morphe-patches/) | [Add to Morphe](https://morphe.software/add-source?github=tikkamasalla/stremio-morphe-patches) | [Latest release](https://github.com/tikkamasalla/stremio-morphe-patches/releases/latest) | [Feature guide](https://github.com/tikkamasalla/stremio-morphe-patches/blob/main/docs/FEATURES.md)
 
-Free, open-source **Stremio intro skip**, recap skip, and credits skip patches for **Android phones** (`2.4.0`, `2.5.0`, `2.7.1`), **Android TV / Google TV / Fire TV** (`1.6.12`, `1.10.4`–`1.14.1`), and **Vimu Media Player** (`12.00`), built for the [Morphe](https://morphe.software) (ReVanced-style) app patcher. No Stremio Supporters subscription, API keys, or separate media server required. Along with intro skipping from embedded chapters, four online databases, and on-device audio fingerprinting (plus theme-song fingerprints for more than 4,000 shows), the patches add coloured progress bar skip marks, a player clock overlay for Stremio 1.6.12, automatic best stream selection, per-show audio and subtitle memory, an SDH subtitle filter, external player progress and binge playback, spoiler hiding, and tracking/ad-permission removal.
+Free, open-source **Stremio intro skip**, recap skip, credits skip, and preview skip patches for **Android phones** (`2.4.0`, `2.5.0`, `2.7.1`), **Android TV / Google TV / Fire TV** (`1.6.12`, `1.10.4`–`1.14.1`), and **Vimu Media Player** (`12.00`), built for the [Morphe](https://morphe.software) (ReVanced-style) app patcher. No Stremio Supporters subscription, API keys, or separate media server required.
+
+Along with intro skipping from embedded chapters, four online databases, and on-device audio fingerprinting (plus theme-song fingerprints for more than 4,000 shows), the patches add coloured progress bar skip marks, a player clock overlay for Stremio 1.6.12, automatic best stream selection, per-show audio and subtitle memory, an SDH subtitle filter, external player progress and binge playback, spoiler hiding, and tracking/ad-permission removal.
 
 ## At a glance
 
