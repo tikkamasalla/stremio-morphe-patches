@@ -254,7 +254,7 @@ Out of 232 shows, one episode was replayed with only this feature enabled, from 
 | A skip that may run past the song, not confirmed | 1 |
 | Confirmed story cuts | 0 |
 
-Additionally, skip times from web databases were compared with the audio from that test, displaying that for 75 of the 174 shows, they were more than 2 seconds off for the copy being played — which is why every web time is checked against your file.
+Additionally, skip times from web databases were compared with the audio from that test, displaying that for 75 of the 174 shows, they were more than 2 seconds off for the copy being played, which is why every web time is checked against your file.
 
 ### Credits from on-screen text
 
@@ -361,7 +361,7 @@ The majority of Stremio intro skip implementations are focused on desktop-based 
 | **Stremio Morphe Patches** (this project) | Android phones, Android TV, Google TV, Fire TV, Vimu | Embedded chapters, IntroKiller Engine, AniSkip, TheIntroDB, IntroDB.app, SkipDB | Yes (Fingerprint Lookahead, borrowed chapters, theme-song fingerprints, AnimeThemes matching) | Free, GPLv3 |
 | Stremio Enhanced plugins (`stremio-skip-button`, `TheIntroDB/stremio-enhanced-plugin`) | Desktop (Stremio Enhanced) | Community databases | No | Open source |
 | `stremio-web-intro-skip-userscript` | Stremio Web (browser) | Community databases | No | Open source |
-| Nuvio | Android TV / mobile | Embedded chapters + 3 online databases | No | — |
+| Nuvio | Android TV / mobile | Embedded chapters + 3 online databases | No | Unknown |
 | Jellyfin Intro Skipper | Jellyfin server (not Stremio) | Server-side audio analysis | Server-side (not on device) | Open source |
 
 ## FAQ
