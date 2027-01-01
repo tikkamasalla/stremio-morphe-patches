@@ -27,13 +27,21 @@ The patch checks sources in this order:
 5. IntroDB.app (fills in missing segment types)
 6. SkipDB (final fallback)
 
-**Runtime verification.** Online timestamps are utilized if the runtime of your file matches that of the source and does not exceed a difference of 2 seconds. If the player has not yet processed the duration of the file, it waits until the duration is loaded to allow this to occur.
+#### Runtime verification
 
-**Retries.** Nothing waits on a slow or offline server before playing. Whatever sources answer gets used straight away, and the ones that failed try again after 5, 20, and 60 seconds. Answers that arrive late slot in without causing a second skip.
+Online timestamps are utilized if the runtime of your file matches that of the source and does not exceed a difference of 2 seconds. If the player has not yet processed the duration of the file, it waits until the duration is loaded to allow this to occur.
 
-**Anime and ID matching.** The new patch first identifies the specific season and cour (broadcast block, such as "Part 2" of an anime series) of each anime, before querying AniSkip. It keeps recaps that start at `0:00` and last between 10 and 180 seconds. To provide a comprehensive service, Stremio either provides the IMDb or Kitsu id from its video metadata. This is because AniSkip works with Kitsu id's, whereas IntroDB.app and SkipDB only work when provided with an IMDB id, and are ignored when dealing with Kitsu-only anime.
+#### Retries
 
-**Playback controls.** Picking an episode back up inside its opening still gets the skip. Seek or rewind into a stretch that was already skipped and the Skip button stays up instead of the player jumping on its own. Remote keys are never blocked by any of this.
+Nothing waits on a slow or offline server before playing. Whatever sources answer gets used straight away, and the ones that failed try again after 5, 20, and 60 seconds. Answers that arrive late slot in without causing a second skip.
+
+#### Anime and ID matching
+
+The new patch first identifies the specific season and cour (broadcast block, such as "Part 2" of an anime series) of each anime, before querying AniSkip. It keeps recaps that start at `0:00` and last between 10 and 180 seconds. To provide a comprehensive service, Stremio either provides the IMDb or Kitsu id from its video metadata. This is because AniSkip works with Kitsu id's, whereas IntroDB.app and SkipDB only work when provided with an IMDB id, and are ignored when dealing with Kitsu-only anime.
+
+#### Playback controls
+
+Picking an episode back up inside its opening still gets the skip. Seek or rewind into a stretch that was already skipped and the Skip button stays up instead of the player jumping on its own. Remote keys are never blocked by any of this.
 
 ### Chapter rules
 
