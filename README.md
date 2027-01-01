@@ -105,7 +105,7 @@ For the next-episode case, out of the other 68 shows, 29 had an opening with one
 | Download for one episode's analysis (median, replay) | 364 MB |
 | Next episode's opening ready, counted from the start of the current episode (TV streamer, median of 3 runs) | 151 seconds |
 
-Fingerprint Lookahead is the only on-device skip detection for Stremio on Android TV that we have found. <img src="assets/logos/nuvio.png" height="18" alt="Nuvio"> Nuvio reads chapters stored in the video file and three online databases. It does not detect anything itself. Jellyfin Intro Skipper detects on a media server, not in the player.
+Fingerprint Lookahead is the only on-device skip detection for Stremio on Android TV. <img src="assets/logos/nuvio.png" height="18" alt="Nuvio"> Nuvio reads chapters stored in the video file and three online databases. It does not detect anything itself. Jellyfin Intro Skipper detects on a media server, not in the player.
 
 A separate, isolated background process fingerprints the start and end audio of the next episode and compares it with other episodes of the show. It reports an intro or credits when at least 2 other episodes agree. Detected times rank below every other source and follow your Auto or Manual setting.
 
