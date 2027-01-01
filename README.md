@@ -37,11 +37,17 @@ Along with intro skipping from embedded chapters, four online databases, and on-
 2. Select Stremio or Vimu and choose your patches, such as "Intro Skip".
 3. Patch and install the APK.
 
-**Keep your original Stremio app.** By default, this patched APK installation will overwrite your current Stremio application setting. Nevertheless, this can be avoided by enabling the `Side-by-side install` patch (which is disabled by default) which enables users to install this build as "Stremio Morphe" (`com.stremio.one.morphe`) alongside their original Stremio application.
+### Keep your original Stremio app
 
-**Patch a clean Vimu 12.00 APK.** It is not encouraged to use third party pre-modified APKs that may contain extra temper checks that these patches do not remove. The stock Vimu will also not run if the signing certificate was modified. The `Re-sign check (Vimu)` patch must remain enabled for the repackaged build to continue running.
+By default, this patched APK installation will overwrite your current Stremio application setting. Nevertheless, this can be avoided by enabling the `Side-by-side install` patch (which is disabled by default) which enables users to install this build as "Stremio Morphe" (`com.stremio.one.morphe`) alongside their original Stremio application.
 
-**Open Mod settings.** Every patch option lives in Mod settings:
+### Patch a clean Vimu 12.00 APK
+
+It is not encouraged to use third party pre-modified APKs that may contain extra temper checks that these patches do not remove. The stock Vimu will also not run if the signing certificate was modified. The `Re-sign check (Vimu)` patch must remain enabled for the repackaged build to continue running.
+
+### Open Mod settings
+
+Every patch option lives in Mod settings:
 * **Android TV (1.10.4 and newer):** The app prompts the user to open the menu by either selecting `Mod settings` at the top of the Stremio Settings or by holding `Back` anywhere outside the player.
 * **Android TV (1.6.12):** Patch options are available in the Stremio settings (`Interface` for `Hide spoilers`, `Playback` for any other system).
 * **Phone (2.4.0, 2.5.0, 2.7.1):** You either click `Mod settings`, at the top of Stremio Settings (above `Account`), long-press the Stremio icon on your home screen or go to Android App info -> Settings.
@@ -233,7 +239,9 @@ On the first episode being played, the opening is skipped in one jump, with no e
 
 The skip begins 2 seconds into the song, intentionally. Margin allowing a slightly-off match from cutting story.
 
-**Replay test.** Out of 232 shows, one episode was replayed with only this feature enabled, from a cold start. Each skip was monitored, and compared to the audio of the episode.
+#### Replay test
+
+Out of 232 shows, one episode was replayed with only this feature enabled, from a cold start. Each skip was monitored, and compared to the audio of the episode.
 
 | Replay of 232 shows | Shows |
 |---|---:|
