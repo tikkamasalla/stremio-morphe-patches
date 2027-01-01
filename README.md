@@ -74,9 +74,13 @@ Direct seeks (on ExoPlayer and mpv) and the multicolored skip marks on the progr
 
 Every new release, obscure, or unregistered show still gets a Skip button for the next episode, analysed in the background as you watch so its intro and end credits are ready to skip as soon as it starts.
 
-**In plain terms.** The majority of shows have a similar intro in every episode. While you are watching a show, the app listens to the beginning of the next episode and compares it to the previous episodes. The audio portion that is similar is detected as the intro. No internet search is required, nor are individual chapters within the file required.
+#### In plain terms
 
-**What to expect.** The current detector has been run over 127 shows. For each show, the third episode of season 1 was given to the app as input with nothing but the sound of its neighbouring episodes. No database, chapters, or theme-song fingerprint was allowed. Every result was checked against the actual opening times.
+The majority of shows have a similar intro in every episode. While you are watching a show, the app listens to the beginning of the next episode and compares it to the previous episodes. The audio portion that is similar is detected as the intro. No internet search is required, nor are individual chapters within the file required.
+
+#### What to expect
+
+The current detector has been run over 127 shows. For each show, the third episode of season 1 was given to the app as input with nothing but the sound of its neighbouring episodes. No database, chapters, or theme-song fingerprint was allowed. Every result was checked against the actual opening times.
 
 | 127 shows | Opened cold from the menu | Prepared as the next episode |
 |---|---:|---:|
